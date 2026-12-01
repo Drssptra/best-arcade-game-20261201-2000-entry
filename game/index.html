@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>NEON VOID BLITZ — Arcade Arena Shooter</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; background: #04020c;
+    overflow: hidden; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  #wrap {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(1200px 700px at 50% 40%, #12082e 0%, #04020c 70%);
+  }
+  canvas {
+    display: block; width: min(100vw, 177.78vh); height: min(100vh, 56.25vw);
+    background: #05010f; box-shadow: 0 0 60px rgba(120, 40, 255, .35), 0 0 140px rgba(0, 229, 255, .12);
+    cursor: crosshair; touch-action: none; image-rendering: auto;
+  }
+  #fallback {
+    position: absolute; color: #9df; font-size: 14px; text-align: center; display: none;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="fallback">NEON VOID BLITZ needs JavaScript and a canvas-capable browser.</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+<script>
+  if (!window.HTMLCanvasElement) document.getElementById('fallback').style.display = 'block';
+</script>
+</body>
+</html>
